@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Data Matakuliah</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('navbar') %>
+  <div class="container">
+  <h1>Data Matakuliah</h1>
+
+  <h2 id="form-title">Tambah Matakuliah</h2>
+  <form action="/matkul/save" method="POST">
+    <input type="hidden" name="mode" id="mode" value="tambah">
+    ID: <input type="text" name="_id" id="_id" placeholder="MK06"><br><br>
+    Nama MK: <input type="text" name="nama_mk" id="nama_mk" placeholder="Nama Matakuliah"><br><br>
+    Dosen Pengampu: <input type="text" name="dosen_pengampu" id="dosen_pengampu" placeholder="D001"><br><br>
+    <button type="submit">Simpan</button>
+    <button type="button" onclick="resetForm()">Batal</button>
+  </form>
+
+  <h2>Daftar Matakuliah</h2>
+  <table border="1" cellpadding="8">
+    <thead>
+      <tr>
+        <th>ID</th><th>Nama MK</th><th>Dosen Pengampu</th><th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% matkul.forEach(function(mk) { %>
+      <tr>
+        <td><%= mk._id %></td>
+        <td><%= mk.nama_mk %></td>
+        <td><%= mk.dosen_pengampu %></td>
+        <td>
+          <button
+            data-id="<%= mk._id %>"
+            data-nama="<%= mk.nama_mk %>"
+            data-dosen="<%= mk.dosen_pengampu %>"
+            onclick="editMatkul(this)">Edit</button>
+          <a href="/matkul/delete/<%= mk._id %>">Hapus</a>
+        </td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+
+  <script>
+    function editMatkul(btn) {
+      document.getElementById('form-title').innerText = 'Edit Matakuliah';
+      document.getElementById('mode').value = 'edit';
+      document.getElementById('_id').value = btn.dataset.id;
+      document.getElementById('_id').readOnly = true;
+      document.getElementById('nama_mk').value = btn.dataset.nama;
+      document.getElementById('dosen_pengampu').value = btn.dataset.dosen;
+      window.scrollTo(0, 0);
+    }
+    function resetForm() {
+      document.getElementById('form-title').innerText = 'Tambah Matakuliah';
+      document.getElementById('mode').value = 'tambah';
+      document.getElementById('_id').value = '';
+      document.getElementById('_id').readOnly = false;
+      document.getElementById('nama_mk').value = '';
+      document.getElementById('dosen_pengampu').value = '';
+    }
+  </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Data Dosen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('navbar') %>
+  <div class="container">
+  <h1>Data Dosen</h1>
+
+  <h2 id="form-title">Tambah Dosen</h2>
+  <form action="/dosen/save" method="POST">
+    <input type="hidden" name="mode" id="mode" value="tambah">
+    ID: <input type="text" name="_id" id="_id" placeholder="D006"><br><br>
+    NIP: <input type="text" name="nip" id="nip" placeholder="19900101"><br><br>
+    Nama: <input type="text" name="nama" id="nama" placeholder="Pak Budi"><br><br>
+    <button type="submit">Simpan</button>
+    <button type="button" onclick="resetForm()">Batal</button>
+  </form>
+
+  <h2>Daftar Dosen</h2>
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>ID</th><th>NIP</th><th>Nama</th><th>Aksi</th>
+    </tr>
+    <% dosen.forEach(d => { %>
+    <tr>
+      <td><%= d._id %></td>
+      <td><%= d.nip %></td>
+      <td><%= d.nama %></td>
+      <td>
+        <button onclick="editDosen('<%= d._id %>', '<%= d.nip %>', '<%= d.nama %>')">Edit</button>
+        <a href="/dosen/delete/<%= d._id %>" onclick="return confirm('Hapus?')">Hapus</a>
+      </td>
+    </tr>
+    <% }) %>
+  </table>
+
+  <script>
+    function editDosen(id, nip, nama) {
+      document.getElementById('form-title').innerText = 'Edit Dosen';
+      document.getElementById('mode').value = 'edit';
+      document.getElementById('_id').value = id;
+      document.getElementById('_id').readOnly = true;
+      document.getElementById('nip').value = nip;
+      document.getElementById('nama').value = nama;
+      window.scrollTo(0, 0);
+    }
+    function resetForm() {
+      document.getElementById('form-title').innerText = 'Tambah Dosen';
+      document.getElementById('mode').value = 'tambah';
+      document.getElementById('_id').value = '';
+      document.getElementById('_id').readOnly = false;
+      document.getElementById('nip').value = '';
+      document.getElementById('nama').value = '';
+    }
+  </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Data Mahasiswa</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('navbar') %>
+  <div class="container">
+  <h1>Data Mahasiswa</h1>
+
+  <h2 id="form-title">Tambah Mahasiswa</h2>
+  <form action="/mahasiswa/save" method="POST">
+    <input type="hidden" name="mode" id="mode" value="tambah">
+    ID: <input type="text" name="_id" id="_id" placeholder="M006"><br><br>
+    NRP: <input type="text" name="nrp" id="nrp" placeholder="312310006"><br><br>
+    Nama: <input type="text" name="nama" id="nama" placeholder="Nama Mahasiswa"><br><br>
+    Matakuliah (pisah koma): <input type="text" name="Mk" id="Mk" placeholder="MK01, MK02"><br><br>
+    <button type="submit">Simpan</button>
+    <button type="button" onclick="resetForm()">Batal</button>
+  </form>
+
+  <h2>Daftar Mahasiswa</h2>
+  <table border="1" cellpadding="8">
+    <thead>
+      <tr>
+        <th>ID</th><th>NRP</th><th>Nama</th><th>Matakuliah</th><th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% mahasiswa.forEach(function(m) { %>
+      <tr>
+        <td><%= m._id %></td>
+        <td><%= m.nrp %></td>
+        <td><%= m.nama %></td>
+        <td><%= m.Mk ? m.Mk.join(', ') : '-' %></td>
+        <td>
+          <button
+            data-id="<%= m._id %>"
+            data-nrp="<%= m.nrp %>"
+            data-nama="<%= m.nama %>"
+            data-mk="<%= m.Mk ? m.Mk.join(',') : '' %>"
+            onclick="editMahasiswa(this)">Edit</button>
+          <a href="/mahasiswa/delete/<%= m._id %>">Hapus</a>
+        </td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+
+  <script>
+    function editMahasiswa(btn) {
+      document.getElementById('form-title').innerText = 'Edit Mahasiswa';
+      document.getElementById('mode').value = 'edit';
+      document.getElementById('_id').value = btn.dataset.id;
+      document.getElementById('_id').readOnly = true;
+      document.getElementById('nrp').value = btn.dataset.nrp;
+      document.getElementById('nama').value = btn.dataset.nama;
+      document.getElementById('Mk').value = btn.dataset.mk;
+      window.scrollTo(0, 0);
+    }
+    function resetForm() {
+      document.getElementById('form-title').innerText = 'Tambah Mahasiswa';
+      document.getElementById('mode').value = 'tambah';
+      document.getElementById('_id').value = '';
+      document.getElementById('_id').readOnly = false;
+      document.getElementById('nrp').value = '';
+      document.getElementById('nama').value = '';
+      document.getElementById('Mk').value = '';
+    }
+  </script>
+  </div>
+</body>
+</html>
